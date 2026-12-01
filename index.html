@@ -362,14 +362,24 @@ footer { position: relative; overflow: hidden; padding-top: 80px; }
   .feed .lane:nth-child(n+4) { display: none; }
   .scroll-cue { display: none; }
   .story { height: 400vh; }
-  .stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; padding-top: 90px; }
-  .steps { height: 190px; margin-right: var(--gutter); }
-  .step h2 { font-size: 44px; }
-  .step p { font-size: 16px; }
-  .progress { bottom: -14px; }
-  .phone { width: 150px; left: 8%; top: 38%; }
-  .vault { width: 130px; right: 10%; top: 72%; }
-  .library { width: calc(100% - 32px); right: 16px; top: 56%; }
+  /* Phone and vault sit side by side, both sized from the space left under the text,
+     so the link's flight between them stays the centre of the frame on any phone height. */
+  .stage { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); padding-top: 84px; }
+  .steps { height: 168px; margin-right: var(--gutter); }
+  .step { gap: 12px; }
+  .step h2 { font-size: clamp(36px, 11vw, 44px); }
+  .step p { font-size: 15px; }
+  .progress { bottom: -6px; }
+  .scene { margin: 16px 0 20px; }
+  .phone { left: 7%; top: 50%; height: min(92%, 400px); width: auto; padding: 6px; border-radius: 28px; }
+  .phone .screen { border-radius: 23px; }
+  .phone .island { top: 6px; height: 14px; }
+  .vault { right: 7%; top: 50%; width: min(30vw, 128px); }
+  .library { width: min(calc(100% - 40px), 320px); right: 20px; top: 50%; padding: 14px; border-radius: 22px; }
+  .library header { margin-bottom: 10px; }
+  .library header b { font-size: 22px; }
+  .lib-grid .c:nth-child(n+4) { display: none; }
+  .toast { margin-top: 10px; padding: 10px 12px; font-size: 13px; }
   .bento { grid-template-columns: 1fr; }
   .c-quality, .c-folders, .c-offline, .c-private, .c-sites { grid-column: span 1; }
   .demo-inner { grid-template-columns: 96px 1fr; gap: 14px; }
