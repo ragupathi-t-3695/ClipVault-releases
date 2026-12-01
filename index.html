@@ -122,64 +122,123 @@ h1 em { color: transparent; background: linear-gradient(100deg, var(--copper-300
 @keyframes marq { to { transform: translateX(-50%); } }
 
 /* =========================================================================
-   STORY: scroll-pinned. See it → copy it → it drops into the vault → yours
+   STORY: scroll-pinned, the real save flow.
+   Feed → share sheet → link docks in ClipVault's paste bar → Save → library
    ========================================================================= */
-.story { position: relative; height: 420vh; }
-.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
-.stage::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--warm, 0); transition: opacity .2s linear;
-  background: radial-gradient(50% 60% at 72% 50%, rgba(224, 138, 78, .28), transparent 70%); }
-.steps { position: relative; margin-left: var(--gutter); height: 260px; }
-.step { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; opacity: 0; transform: translateY(30px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.story { position: relative; height: 520vh; }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-columns: minmax(360px, 2fr) 3fr; align-items: center; }
+.stage::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: var(--warm, 0);
+  background: radial-gradient(45% 55% at 74% 52%, rgba(224, 138, 78, .22), transparent 70%); }
+.steps { position: relative; margin-left: var(--gutter); height: 300px; }
+.step { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; opacity: 0; transform: translateY(24px); transition: opacity .5s var(--ease), transform .5s var(--ease); pointer-events: none; }
 .step.on { opacity: 1; transform: none; }
 .step .n { color: var(--copper-500); }
-.step h2 { margin: 0; font: 400 clamp(46px, 6vw, 96px)/.95 var(--serif); letter-spacing: -.03em; }
-.step p { margin: 0; max-width: 420px; color: var(--sand-300); font-size: 18px; }
-.progress { position: absolute; left: 0; bottom: -70px; display: flex; gap: 8px; }
+.step h2 { margin: 0; font: 400 clamp(46px, 5.6vw, 92px)/.95 var(--serif); letter-spacing: -.03em; }
+.step p { margin: 0; max-width: 400px; color: var(--sand-300); font-size: 18px; }
+.progress { position: absolute; left: 0; bottom: -40px; display: flex; gap: 8px; }
 .progress i { width: 28px; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .15); overflow: hidden; position: relative; }
 .progress i::after { content: ""; position: absolute; inset: 0; background: var(--copper-500); transform: scaleX(var(--f, 0)); transform-origin: left; }
 
-.scene { position: relative; height: 100%; }
-/* phone showing the grey feed */
-.phone { position: absolute; left: 4%; top: 50%; width: clamp(200px, 17vw, 250px); aspect-ratio: 9 / 19.5; transform: translateY(-50%) translateX(calc(var(--phoneX, 0) * 1px)) rotate(calc(var(--phoneR, -6) * 1deg));
-  border-radius: 38px; padding: 9px; background: linear-gradient(145deg, #4a3d33, #1a1410); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .14), 0 50px 100px -30px rgba(0, 0, 0, .9); opacity: var(--phoneO, 1); }
-.phone .screen { position: relative; width: 100%; height: 100%; border-radius: 30px; overflow: hidden; background: #0e0b09; }
-.phone .island { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); width: 34%; height: 20px; border-radius: 12px; background: #000; z-index: 3; }
-.phone .scroller { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 8px; padding: 36px 8px 8px; transform: translateY(calc(var(--feedY, 0) * -1px)); }
-.phone .post { flex: none; height: 62%; border-radius: 16px; background: var(--bg); filter: grayscale(1) brightness(.7); position: relative; overflow: hidden; }
-.phone .post.hot { filter: grayscale(var(--gray, 1)) brightness(calc(.7 + (1 - var(--gray, 1)) * .3)); box-shadow: 0 0 0 calc((1 - var(--gray, 1)) * 2px) var(--copper-500); }
-.phone .post.hot img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; }
-.phone .copy-menu { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%) scale(var(--menuS, 0)); z-index: 4; padding: 6px; border-radius: 14px; width: 74%;
-  background: rgba(40, 33, 28, .92); backdrop-filter: blur(10px); box-shadow: 0 20px 40px rgba(0, 0, 0, .5), inset 0 0 0 1px rgba(255, 255, 255, .1); }
-.copy-menu div { padding: 9px 10px; border-radius: 9px; font: 500 12px/1 var(--sans); color: rgba(255, 255, 255, .6); }
-.copy-menu div.sel { background: rgba(224, 138, 78, .22); color: #fff; }
+.scene { position: relative; height: 100%; margin-right: var(--gutter); }
+
+/* ---- the phone, with a believable feed ---- */
+.device { position: absolute; left: 2%; top: 50%; height: min(78svh, 640px); aspect-ratio: 9 / 19.3; padding: 10px; border-radius: 46px;
+  background: linear-gradient(150deg, #4a3d33, #15110e 60%); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .14), 0 60px 120px -40px rgba(0, 0, 0, .95);
+  transform: translateY(-50%) translateX(calc(var(--devX, 0) * 1px)) scale(var(--devS, 1)) rotate(-3deg); opacity: var(--devO, 1); z-index: 2; }
+.device .screen { position: relative; height: 100%; border-radius: 37px; overflow: hidden; background: #0d0a08; }
+.device .island { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 32%; height: 24px; border-radius: 14px; background: #000; z-index: 6; }
+.device .status { white-space: nowrap; position: absolute; top: 0; left: 0; right: 0; height: 44px; padding: 14px 22px 0; display: flex; justify-content: space-between; font: 600 12px/1 var(--sans); color: #fff; z-index: 5;
+  background: linear-gradient(#0d0a08 70%, transparent); }
+.device .apphead { white-space: nowrap; position: absolute; top: 44px; left: 0; right: 0; padding: 6px 16px 10px; display: flex; gap: 14px; font: 600 13px/1 var(--sans); color: rgba(255, 255, 255, .45); z-index: 5; background: linear-gradient(#0d0a08 75%, transparent); }
+.device .apphead b { color: #fff; }
+.feed2 { position: absolute; left: 0; right: 0; top: 0; padding: 82px 0 0; transform: translateY(calc(var(--feedY, 0) * -1px)); }
+.fpost { padding: 0 0 18px; filter: grayscale(1) brightness(.62); }
+.fpost.hot { filter: grayscale(var(--gray, 1)) brightness(calc(.62 + (1 - var(--gray, 1)) * .38)); }
+.fpost .who { display: flex; align-items: center; gap: 8px; padding: 0 12px 8px; }
+.fpost .who i { width: 26px; height: 26px; border-radius: 50%; background: var(--bg); flex: none; }
+.fpost .who b { font: 600 12px/1 var(--sans); color: #fff; }
+.fpost .who s { margin-left: auto; text-decoration: none; color: rgba(255, 255, 255, .5); font: 700 12px/1 var(--sans); letter-spacing: 1px; }
+.fpost .media { aspect-ratio: 4 / 5; background: var(--bg); position: relative; overflow: hidden; }
+.fpost .media img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; }
+.fpost .acts { display: flex; gap: 14px; padding: 10px 12px 6px; }
+.fpost .acts svg { width: 19px; height: 19px; stroke: #fff; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.fpost .acts svg:last-child { margin-left: auto; }
+.fpost .cap { padding: 0 12px; display: grid; gap: 6px; }
+.fpost .cap span { height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .28); }
+.fpost.hot .cap { display: block; font: 400 12px/1.4 var(--sans); color: rgba(255, 255, 255, .85); }
+.fpost.hot .cap b { font-weight: 600; color: #fff; }
+.fpost.hot .media::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 calc((1 - var(--gray, 1)) * 3px) var(--copper-500); }
+/* share sheet */
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; padding: 10px 14px 22px; border-radius: 22px 22px 0 0; background: rgba(38, 31, 26, .97);
+  box-shadow: 0 -20px 50px rgba(0, 0, 0, .6); transform: translateY(calc((1 - var(--sheet, 0)) * 105%)); }
+.sheet .grab { width: 36px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .25); margin: 0 auto 12px; }
+.sheet .people { display: flex; gap: 10px; margin-bottom: 14px; }
+.sheet .people i { flex: 1; aspect-ratio: 1; border-radius: 50%; background: rgba(255, 255, 255, .1); }
+.sheet .row { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 12px; font: 500 13px/1 var(--sans); color: rgba(255, 255, 255, .7); }
+.sheet .row svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+.sheet .row.copy { background: rgba(224, 138, 78, calc(var(--copy, 0) * .24)); color: #fff; }
+.copied { position: absolute; top: 52px; left: 50%; z-index: 8; padding: 9px 14px; border-radius: 999px; background: rgba(251, 244, 236, .96); color: var(--char-900);
+  font: 600 12px/1 var(--sans); white-space: nowrap; transform: translateX(-50%) translateY(calc((1 - var(--toast, 0)) * -20px)); opacity: var(--toast, 0); box-shadow: 0 10px 30px rgba(0, 0, 0, .4); }
+
+/* ---- the ClipVault window ---- */
+.app { position: absolute; right: 0; top: 50%; width: min(520px, 54%); z-index: 3; border-radius: 22px;
+  background: rgba(30, 24, 20, .86); backdrop-filter: blur(24px) saturate(1.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 60px 120px -40px rgba(0, 0, 0, .95), 0 0 calc(var(--glow, 0) * 120px) rgba(224, 138, 78, calc(var(--glow, 0) * .35));
+  transform: translateY(-50%) translateX(calc(var(--appX, 0) * 1px)) scale(var(--appS, 1)); opacity: var(--appO, 1); }
+.app .bar { display: flex; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+.app .bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, .16); }
+.app .bar .title { margin: 0 auto; display: flex; align-items: center; gap: 8px; font: 400 17px/1 var(--serif); color: var(--sand-100); transform: translateX(-20px); }
+.app .bar .title svg { width: 18px; height: 18px; }
+.app .views { display: grid; }
+.app .view { grid-area: 1 / 1; }
+.app .view { padding: 26px 26px 26px; }
+.app .v-save { opacity: calc(1 - var(--swap, 0)); }
+.app .v-lib { opacity: var(--swap, 0); padding: 20px 22px; }
+.app h3 { margin: 0 0 20px; font: 400 clamp(28px, 2.4vw, 38px)/1 var(--serif); letter-spacing: -.02em; color: #fff; }
+.app h3 em { color: var(--sand-300); }
+.paste { position: relative; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 8px 0 16px; border-radius: 16px; background: rgba(255, 250, 244, .95); color: var(--char-900);
+  box-shadow: 0 0 0 calc(var(--dock, 0) * 3px) rgba(224, 138, 78, .45), 0 20px 40px -20px rgba(0, 0, 0, .7); }
+.paste svg { width: 18px; height: 18px; flex: none; stroke: #8a7a6c; fill: none; stroke-width: 2; stroke-linecap: round; }
+.paste .field { position: relative; flex: 1; min-width: 0; height: 100%; }
+.paste .ph, .paste .url { position: absolute; left: 0; top: 50%; transform: translateY(-50%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.paste .ph { font: 400 15px/1 var(--sans); color: #9a8b7e; opacity: calc(1 - var(--typed, 0)); }
+.paste .url { font: 500 13px/1 var(--mono); color: var(--char-900); opacity: var(--typed, 0); }
+.paste .save { flex: none; height: 40px; padding: 0 18px; border-radius: 12px; display: flex; align-items: center; gap: 6px; background: var(--copper-700); color: #fff; font: 600 14px/1 var(--sans);
+  transform: scale(calc(1 - var(--press, 0) * .06)); box-shadow: 0 8px 20px -6px rgba(185, 84, 47, .8); }
+.chips2 { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chips2 span { padding: 8px 12px; border-radius: 999px; background: rgba(255, 255, 255, .07); font: 500 12px/1 var(--sans); color: var(--sand-500); }
+.chips2 b { color: #fff; font-weight: 600; }
+.saving { margin-top: 18px; opacity: var(--saveO, 0); }
+.saving .track { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+.saving .track i { display: block; height: 100%; width: calc(var(--prog, 0) * 100%); border-radius: 3px; background: linear-gradient(90deg, var(--copper-500), var(--sand-300)); }
+.saving .meta { display: flex; justify-content: space-between; margin-top: 9px; font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--sand-500); }
+.saving .meta .done { color: var(--teal-500); }
+.v-lib header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+.v-lib header b { font: 400 30px/1 var(--serif); color: #fff; }
+.v-lib .tabs { display: flex; gap: 6px; }
+.v-lib .tabs span { padding: 6px 10px; border-radius: 999px; font: 500 11px/1 var(--sans); color: var(--sand-500); background: rgba(255, 255, 255, .05); }
+.v-lib .tabs span.on { background: var(--sand-100); color: var(--char-900); }
+.lgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.lgrid .c { position: relative; aspect-ratio: 9 / 13; border-radius: 12px; background: var(--bg); overflow: visible; }
+.lgrid .c > div { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: var(--bg); }
+.lgrid .c img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; }
+.lgrid .c small { position: absolute; left: 6px; bottom: 6px; padding: 3px 6px; border-radius: 6px; background: rgba(0, 0, 0, .55); font: 500 9px/1 var(--mono); color: #fff; z-index: 2; }
+.lgrid .c.new { transform: translateY(calc((1 - var(--land, 0)) * -40px)) scale(calc(.9 + var(--land, 0) * .1)); opacity: var(--land, 0); }
+.lgrid .c.new .catch { position: absolute; left: -7px; bottom: -7px; width: 42%; aspect-ratio: 1; border-left: 4px solid var(--copper-500); border-bottom: 4px solid var(--copper-500); border-radius: 0 0 0 5px; opacity: var(--land, 0); }
+.lgrid .c.new small { background: var(--teal-500); color: var(--char-900); }
+.v-lib .toast2 { margin-top: 16px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(127, 211, 193, .12); color: var(--teal-500); font: 600 14px/1.2 var(--sans);
+  opacity: var(--toastL, 0); transform: translateY(calc((1 - var(--toastL, 0)) * 12px)); }
+.v-lib .toast2 svg { width: 18px; flex: none; }
+.v-lib .toast2 span { margin-left: auto; color: var(--sand-500); font: 500 11px/1 var(--mono); }
+.offline { position: absolute; right: -14px; top: -16px; z-index: 4; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: var(--sand-100); color: var(--char-900);
+  font: 600 12px/1 var(--sans); box-shadow: 0 14px 30px -10px rgba(0, 0, 0, .7); opacity: var(--off, 0); transform: translateY(calc((1 - var(--off, 0)) * 10px)) rotate(3deg); }
+.offline i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal-700, #3E8F7E); }
 
 /* the travelling link */
-.flylink { position: absolute; z-index: 6; left: 0; top: 0; padding: 10px 14px 10px 12px; border-radius: 999px; display: flex; align-items: center; gap: 8px; white-space: nowrap;
-  background: var(--sand-100); color: var(--char-900); font: 500 12px/1 var(--mono); box-shadow: 0 16px 40px -10px rgba(0, 0, 0, .7), 0 0 40px rgba(224, 138, 78, .5);
-  opacity: var(--linkO, 0); transform: translate(calc(var(--lx, 0) * 1px), calc(var(--ly, 0) * 1px)) scale(var(--ls, 1)) rotate(calc(var(--lr, 0) * 1deg)); }
+.flylink { position: absolute; z-index: 9; left: 0; top: 0; padding: 10px 14px 10px 12px; border-radius: 999px; display: flex; align-items: center; gap: 8px; white-space: nowrap;
+  background: var(--sand-100); color: var(--char-900); font: 500 12px/1 var(--mono); box-shadow: 0 18px 40px -10px rgba(0, 0, 0, .8), 0 0 46px rgba(224, 138, 78, .55);
+  opacity: var(--linkO, 0); transform: translate(calc(var(--lx, 0) * 1px), calc(var(--ly, 0) * 1px)) scale(var(--ls, 1)) rotate(calc(var(--lr, 0) * 1deg)); will-change: transform; }
 .flylink svg { width: 14px; color: var(--copper-700); }
-
-/* the vault */
-.vault { position: absolute; right: 10%; top: 50%; width: clamp(180px, 17vw, 260px); aspect-ratio: 1; transform: translateY(-50%) scale(var(--vS, 1)); }
-.vault img { width: 100%; filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .6)); }
-.vault .ring { position: absolute; inset: -8%; border-radius: 28%; border: 2px solid var(--copper-500); opacity: 0; }
-.vault.pulse .ring { animation: ring 1.2s var(--ease); }
-.vault.pulse .ring:nth-child(2) { animation-delay: .15s; }
-@keyframes ring { from { opacity: .9; transform: scale(.9); } to { opacity: 0; transform: scale(1.6); } }
-
-/* saved library card */
-.library { position: absolute; right: 4%; top: 50%; width: min(420px, 44%); transform: translateY(calc(-50% + var(--libY, 40) * 1px)); opacity: var(--libO, 0);
-  padding: 18px; border-radius: 26px; background: rgba(35, 28, 23, .78); backdrop-filter: blur(20px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), 0 50px 100px -30px rgba(0, 0, 0, .9); }
-.library header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.library header b { font: 400 26px/1 var(--serif); }
-.lib-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.lib-grid .c { aspect-ratio: 9 / 13; border-radius: 12px; background: var(--bg); position: relative; overflow: hidden; }
-.lib-grid .c.new { box-shadow: 0 0 0 2px var(--teal-500); }
-.lib-grid .c img { width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; }
-.lib-grid .c small { position: absolute; left: 6px; bottom: 6px; padding: 3px 6px; border-radius: 6px; background: rgba(0, 0, 0, .55); font: 500 9px/1 var(--mono); }
-.toast { margin-top: 14px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgba(127, 211, 193, .12); color: var(--teal-500); font: 600 14px/1.2 var(--sans); }
-.toast svg { width: 18px; flex: none; }
-.toast span { color: var(--sand-500); font: 500 11px/1 var(--mono); margin-left: auto; }
+@media (prefers-reduced-motion: reduce) { .story { height: auto; } }
 
 /* =========================================================================
    TRY IT: an honest fake of the save flow
@@ -361,25 +420,40 @@ footer { position: relative; overflow: hidden; padding-top: 80px; }
   .feed { grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .feed .lane:nth-child(n+4) { display: none; }
   .scroll-cue { display: none; }
-  .story { height: 400vh; }
-  /* Phone and vault sit side by side, both sized from the space left under the text,
-     so the link's flight between them stays the centre of the frame on any phone height. */
+  /* Story on phones: text on top, the phone and the ClipVault window share the space below.
+     The window slides over the phone when the link arrives. */
+  .story { height: 520vh; }
   .stage { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); padding-top: 84px; }
   .steps { height: 168px; margin-right: var(--gutter); }
   .step { gap: 12px; }
   .step h2 { font-size: clamp(36px, 11vw, 44px); }
   .step p { font-size: 15px; }
   .progress { bottom: -6px; }
-  .scene { margin: 16px 0 20px; }
-  .phone { left: 7%; top: 50%; height: min(92%, 400px); width: auto; padding: 6px; border-radius: 28px; }
-  .phone .screen { border-radius: 23px; }
-  .phone .island { top: 6px; height: 14px; }
-  .vault { right: 7%; top: 50%; width: min(30vw, 128px); }
-  .library { width: min(calc(100% - 40px), 320px); right: 20px; top: 50%; padding: 14px; border-radius: 22px; }
-  .library header { margin-bottom: 10px; }
-  .library header b { font-size: 22px; }
-  .lib-grid .c:nth-child(n+4) { display: none; }
-  .toast { margin-top: 10px; padding: 10px 12px; font-size: 13px; }
+  .scene { margin: 14px var(--gutter) 18px; }
+  .device { left: 50%; height: min(96%, 520px); padding: 7px; border-radius: 34px; transform: translate(-50%, -50%) translateX(calc(var(--devX, 0) * 1px)) scale(var(--devS, 1)) rotate(-2deg); }
+  .device .screen { border-radius: 28px; }
+  .device .island { height: 18px; top: 8px; }
+  .device .status { padding: 11px 18px 0; font-size: 10px; height: 36px; }
+  .device .apphead { top: 34px; font-size: 11px; padding: 4px 12px 8px; }
+  .feed2 { padding-top: 64px; }
+  .fpost .who i { width: 20px; height: 20px; }
+  .fpost .who b { font-size: 10px; }
+  .fpost .acts svg { width: 15px; height: 15px; }
+  .fpost.hot .cap { font-size: 10px; }
+  .sheet .row { padding: 8px 10px; font-size: 11px; }
+  .app { width: 100%; right: auto; left: 0; border-radius: 18px; }
+  .app .view { padding: 18px; }
+  .app .v-lib { padding: 16px; }
+  .app h3 { font-size: 26px; margin-bottom: 14px; }
+  .paste { height: 48px; padding-left: 12px; }
+  .paste .save { height: 34px; padding: 0 12px; font-size: 13px; }
+  .chips2 span:nth-child(3) { display: none; }
+  .lgrid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .lgrid .c:nth-child(n+4) { display: none; }
+  .v-lib header b { font-size: 24px; }
+  .v-lib .tabs span:nth-child(3) { display: none; }
+  .offline { right: 8px; top: -14px; }
+  .device .status span:last-child { display: none; }
   .bento { grid-template-columns: 1fr; }
   .c-quality, .c-folders, .c-offline, .c-private, .c-sites { grid-column: span 1; }
   .demo-inner { grid-template-columns: 96px 1fr; gap: 14px; }
@@ -440,25 +514,49 @@ footer { position: relative; overflow: hidden; padding-top: 80px; }
     <div class="steps">
       <div class="step on"><span class="n mono">01 / See it</span><h2>You find<br>the one.</h2><p>Somewhere between the ads and the noise, there’s a clip you’ll want again.</p></div>
       <div class="step"><span class="n mono">02 / Copy it</span><h2>Copy<br>the link.</h2><p>Share › Copy link, from any app. That’s all ClipVault needs.</p></div>
-      <div class="step"><span class="n mono">03 / Keep it</span><h2>It drops<br>into the vault.</h2><p>Paste it in. ClipVault grabs the video in the quality you pick.</p></div>
-      <div class="step"><span class="n mono">04 / Yours</span><h2>Still there<br><em>tomorrow.</em></h2><p>On your device, in your folders. Even if the post disappears.</p></div>
+      <div class="step"><span class="n mono">03 / Keep it</span><h2>Paste.<br><em>Save.</em></h2><p>The link lands in ClipVault. Pick the quality, press Save, and the video downloads to your device.</p></div>
+      <div class="step"><span class="n mono">04 / Yours</span><h2>Still there<br><em>tomorrow.</em></h2><p>In your library, in your folders, ready offline. Even if the post disappears.</p></div>
       <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </div>
     <div class="scene" id="scene" aria-hidden="true">
-      <div class="phone" id="phone">
+      <div class="device" id="device">
         <div class="screen">
           <div class="island"></div>
-          <div class="scroller" id="pfeed"></div>
-          <div class="copy-menu"><div>Share to…</div><div class="sel">Copy link</div><div>Save</div></div>
+          <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+          <div class="apphead"><b>For you</b><span>Following</span></div>
+          <div class="feed2" id="feed2"></div>
+          <div class="copied">✓ Link copied</div>
+          <div class="sheet">
+            <div class="grab"></div>
+            <div class="people"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="row copy"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Copy link</div>
+            <div class="row"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add to story</div>
+            <div class="row"><svg viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></svg>Send to…</div>
+          </div>
         </div>
       </div>
-      <div class="vault" id="vault"><span class="ring"></span><span class="ring"></span><img src="icon.svg" alt=""></div>
-      <div class="flylink" id="flylink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>instagram.com/reel/C9x…</div>
-      <div class="library" id="library">
-        <header><b>Travel</b><span class="mono" style="color:var(--sand-500)">31 clips</span></header>
-        <div class="lib-grid" id="libgrid"></div>
-        <div class="toast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Saved to Travel<span>1080P · 42.6 MB</span></div>
+
+      <div class="app" id="app">
+        <div class="bar"><i></i><i></i><i></i><span class="title"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="99" fill="#FBF4EC"/><path fill="#E08A4E" d="M100 0C118.398 0 135.636 4.97003 150.444 13.6387L100.026 64.0566C97.6833 66.3992 93.885 66.3992 91.542 64.0566L82.2422 54.7578C78.4624 50.978 72 53.6546 72 59V118.515C72 121.828 74.6863 124.515 78 124.515H137.515C142.86 124.515 145.537 118.052 141.758 114.272L135.943 108.458C133.6 106.115 133.6 102.316 135.943 99.9727L186.36 49.5557C195.029 64.3646 200 81.6014 200 100C200 155.228 155.228 200 100 200C44.7715 200 0 155.228 0 100C0 44.7715 44.7715 0 100 0Z"/></svg>ClipVault</span></div>
+        <div class="views">
+          <div class="view v-save">
+            <h3>Save videos from<br><em>anywhere you scroll.</em></h3>
+            <div class="paste" id="paste"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+              <div class="field" id="field"><span class="ph">Paste a video link</span><span class="url">instagram.com/reel/C9xLakeLight</span></div>
+              <div class="save">Save</div></div>
+            <div class="chips2"><span>Save as <b>Video</b></span><span>Quality <b>1080p</b></span><span>Also to <b>~/Downloads</b></span></div>
+            <div class="saving"><div class="track"><i></i></div><div class="meta"><span id="savetxt">Saving to Travel</span><span id="savepct">0%</span></div></div>
+          </div>
+          <div class="view v-lib">
+            <header><b>Library</b><div class="tabs"><span>All</span><span class="on">Travel</span><span>Recipes</span></div></header>
+            <div class="lgrid" id="lgrid"></div>
+            <div class="toast2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Saved to Travel<span>1080P · 42.6 MB</span></div>
+          </div>
+        </div>
+        <div class="offline"><i></i>Plays offline</div>
       </div>
+
+      <div class="flylink" id="flylink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>instagram.com/reel/C9x…</div>
     </div>
   </div>
 </section>
@@ -638,12 +736,19 @@ footer { position: relative; overflow: hidden; padding-top: 80px; }
   // marquee
   const names = ['Instagram', 'YouTube', 'TikTok', 'X', 'Facebook', 'Reddit', 'Pinterest', 'Vimeo'];
   const m = names.map((n) => `<span>${n}</span>`).join(''); $('#marq').innerHTML = m + m;
-  // phone feed & library
-  let pf = ''; for (let k = 0; k < 5; k++) pf += `<div class="post" style="--bg:${tileBg(k + 3)}"></div>`;
-  $('#pfeed').innerHTML = pf + '<div class="post hot"><img src="clip.jpg" alt=""></div>' + pf;
-  const lib = ['<div class="c new"><img src="clip.jpg" alt=""><small>NEW</small></div>'];
-  for (let k = 0; k < 5; k++) lib.push(`<div class="c" style="--bg:${tileBg(k + 11)}"><small>0${k + 1}:${String((k * 13 + 10) % 60).padStart(2, '0')}</small></div>`);
-  $('#libgrid').innerHTML = lib.join('');
+  // phone feed (abstract posts, the one real clip in the middle) & library
+  const ic = { heart: '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-8.7-8.8C2.3 8.3 4.3 5.5 7.2 5.5c2 0 3.3 1.1 4.8 2.8 1.5-1.7 2.8-2.8 4.8-2.8 2.9 0 4.9 2.8 3.9 5.7C19 15.6 12 20 12 20z"/></svg>',
+    talk: '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4A8 8 0 1 1 20 12z"/></svg>', send: '<svg viewBox="0 0 24 24"><path d="M21 4 10 14M21 4l-7 17-4-7-7-4z"/></svg>',
+    mark: '<svg viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4z"/></svg>' };
+  const acts = `<div class="acts">${ic.heart}${ic.talk}${ic.send}${ic.mark}</div>`;
+  const post = (i, hot) => `<div class="fpost${hot ? ' hot' : ''}"${hot ? ' id="hotpost"' : ''}><div class="who"><i style="--bg:${tileBg(i + 5)}"></i><b>${hot ? 'slowtravel.ladakh' : ['dailydose', 'trending.now', 'memes4u', 'fyp.clips', 'viral.zone'][i % 5]}</b><s>···</s></div>`
+    + `<div class="media" style="--bg:${tileBg(i)}">${hot ? '<img src="clip.jpg" alt="">' : ''}</div>${acts}`
+    + (hot ? '<div class="cap"><b>slowtravel.ladakh</b> 34 seconds of calm at first light.</div>' : '<div class="cap"><span style="width:82%"></span><span style="width:54%"></span></div>') + '</div>';
+  let fp = ''; for (let k = 0; k < 4; k++) fp += post(k); fp += post(9, true); for (let k = 4; k < 7; k++) fp += post(k);
+  $('#feed2').innerHTML = fp;
+  const lib = ['<div class="c new"><div><img src="clip.jpg" alt=""></div><span class="catch"></span><small>NEW</small></div>'];
+  for (let k = 0; k < 7; k++) lib.push(`<div class="c" style="--bg:${tileBg(k + 11)}"><div></div><small>0${k + 1}:${String((k * 13 + 10) % 60).padStart(2, '0')}</small></div>`);
+  $('#lgrid').innerHTML = lib.join('');
 
   /* ---------- device detection ---------- */
   const ua = navigator.userAgent;
@@ -693,47 +798,62 @@ footer { position: relative; overflow: hidden; padding-top: 80px; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   $$('.rv').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(el); });
 
-  /* ---------- scroll story ---------- */
-  const story = $('#story'), stage = $('#stage'), scene = $('#scene'), phone = $('#phone'), vault = $('#vault'), link = $('#flylink');
-  const steps = $$('.step'), bars = $$('.progress i');
-  let lastStep = -1, pulsed = false;
+  /* ---------- scroll story ----------
+     p runs 0 → 1 across the pinned section. Each beat reads its own slice of p, so
+     scrolling back plays everything in reverse. */
+  const story = $('#story'), stage = $('#stage'), scene = $('#scene'), devEl = $('#device'), app = $('#app'), link = $('#flylink'), field = $('#field');
+  const steps = $$('.step'), bars = $$('.progress i'), savepct = $('#savepct'), savetxt = $('#savetxt');
+  const narrow = matchMedia('(max-width: 760px)');
+  let lastStep = -1;
   function frame() {
     const r = story.getBoundingClientRect();
     const p = clamp(-r.top / (r.height - innerHeight));
     const S = (k, v) => stage.style.setProperty(k, v);
-    const idx = p < .22 ? 0 : p < .45 ? 1 : p < .7 ? 2 : 3;
+    const idx = p < .22 ? 0 : p < .44 ? 1 : p < .7 ? 2 : 3;
     if (idx !== lastStep) { steps.forEach((s, i) => s.classList.toggle('on', i === idx)); lastStep = idx; }
-    bars.forEach((b, i) => b.style.setProperty('--f', clamp((p - i * .25) / .25)));
-    // 1: feed scrolls, the hot post comes into view and turns colour
-    const feedP = ease(seg(p, 0, .2));
-    const post = $('.post.hot', phone), scr = $('#pfeed');
-    const target = post.offsetTop - (phone.clientHeight - post.offsetHeight) / 2 + 18;
-    S('--feedY', (target * feedP).toFixed(1));
-    S('--gray', (1 - seg(p, .12, .22)).toFixed(3));
-    // 2: copy menu pops, then the link lifts off
-    S('--menuS', (seg(p, .24, .3) * (1 - seg(p, .36, .4))).toFixed(3));
-    // 3: link flies from phone to vault along an arc
-    const sr = scene.getBoundingClientRect(), pr = phone.getBoundingClientRect(), vr = vault.getBoundingClientRect();
+    bars.forEach((b, i) => b.style.setProperty('--f', clamp((p - [0, .22, .44, .7][i]) / ([.22, .44, .7, 1][i] - [0, .22, .44, .7][i]))));
+    const mob = narrow.matches;
+    // 1 · the feed flies past and settles on the one clip, which turns to colour
+    const hot = $('#hotpost'), scr = devEl.querySelector('.screen');
+    const media = hot.querySelector('.media');
+    const target = hot.offsetTop + media.offsetTop + media.offsetHeight / 2 - scr.clientHeight * .46;
+    S('--feedY', (target * ease(seg(p, 0, .18))).toFixed(1));
+    S('--gray', (1 - seg(p, .12, .2)).toFixed(3));
+    // 2 · share sheet up, Copy link lights, “Link copied”, sheet away
+    S('--sheet', (ease(seg(p, .23, .29)) * (1 - ease(seg(p, .36, .41)))).toFixed(3));
+    S('--copy', seg(p, .3, .33).toFixed(3));
+    S('--toast', (seg(p, .33, .35) * (1 - seg(p, .42, .45))).toFixed(3));
+    // the ClipVault window: quiet until the link is on its way
+    const wake = ease(seg(p, .37, .47));
+    const fit = Math.min(1, (scene.clientHeight - 8) / app.offsetHeight).toFixed(3);
+    if (mob) { S('--appO', wake.toFixed(3)); S('--appX', ((1 - wake) * 40).toFixed(1)); S('--appS', fit); S('--devO', (1 - wake * .82).toFixed(3)); S('--devS', (1 - wake * .08).toFixed(3)); }
+    else { S('--appO', (.45 + wake * .55).toFixed(3)); S('--appS', (Math.min(1, fit) * (.94 + wake * .06)).toFixed(3)); S('--appX', '0'); }
+    // 3 · link lifts off the phone and docks in the paste bar
+    const sr = scene.getBoundingClientRect(), dr = devEl.getBoundingClientRect(), fr = field.getBoundingClientRect();
     const lw = link.offsetWidth, lh = link.offsetHeight;
-    const x0 = pr.left - sr.left + pr.width / 2 - lw / 2, y0 = pr.top - sr.top + pr.height * .45 - lh / 2;
-    const x1 = vr.left - sr.left + vr.width / 2 - lw / 2, y1 = vr.top - sr.top + vr.height / 2 - lh / 2;
-    const t = ease(seg(p, .38, .56));
-    const arc = Math.sin(t * Math.PI) * -Math.min(160, sr.height * .2);
+    const x0 = dr.left - sr.left + dr.width / 2 - lw / 2, y0 = dr.top - sr.top + dr.height * .62 - lh / 2;
+    const x1 = fr.left - sr.left - 6, y1 = fr.top - sr.top + fr.height / 2 - lh / 2;
+    const t = ease(seg(p, .4, .53));
+    const arc = Math.sin(t * Math.PI) * -Math.min(140, sr.height * .18);
     S('--lx', (x0 + (x1 - x0) * t).toFixed(1)); S('--ly', (y0 + (y1 - y0) * t + arc).toFixed(1));
-    S('--ls', (1 - seg(p, .52, .58) * .9).toFixed(3)); S('--lr', (-8 + t * 16).toFixed(1));
-    S('--linkO', (seg(p, .34, .38) * (1 - seg(p, .56, .59))).toFixed(3));
-    // vault swallows it, warms the room
-    const hit = seg(p, .55, .6);
-    S('--vS', (1 + Math.sin(hit * Math.PI) * .12).toFixed(3));
-    S('--warm', seg(p, .5, .65).toFixed(3));
-    if (p > .57 && !pulsed) { pulsed = true; vault.classList.remove('pulse'); void vault.offsetWidth; vault.classList.add('pulse'); }
-    if (p < .5) pulsed = false;
-    // 4: phone steps back, library slides in
-    const out = ease(seg(p, .66, .8));
-    S('--phoneX', (-out * 80).toFixed(1)); S('--phoneO', (1 - out * .75).toFixed(3)); S('--phoneR', (-6 - out * 6).toFixed(1));
-    const libIn = ease(seg(p, .72, .86));
-    S('--libO', libIn.toFixed(3)); S('--libY', ((1 - libIn) * 60).toFixed(1));
-    vault.style.opacity = (1 - seg(p, .74, .84) * .85).toFixed(3);
+    S('--lr', (-6 + t * 6).toFixed(1)); S('--ls', (1.08 - t * .08).toFixed(3));
+    S('--linkO', (seg(p, .36, .39) * (1 - seg(p, .53, .56))).toFixed(3));
+    S('--dock', (seg(p, .51, .54) * (1 - seg(p, .6, .64))).toFixed(3));
+    S('--typed', seg(p, .53, .56).toFixed(3));
+    // Save pressed, progress fills
+    S('--press', (seg(p, .56, .58) * (1 - seg(p, .58, .6))).toFixed(3));
+    const prog = seg(p, .58, .68);
+    S('--saveO', seg(p, .57, .59).toFixed(3)); S('--prog', prog.toFixed(3));
+    savepct.textContent = prog >= 1 ? 'Done' : Math.round(prog * 100) + '%';
+    savepct.className = prog >= 1 ? 'done' : '';
+    S('--glow', (seg(p, .58, .66) * (1 - seg(p, .8, .9))).toFixed(3));
+    S('--warm', seg(p, .5, .66).toFixed(3));
+    // 4 · the window becomes the library; the clip lands, framed by the Catch
+    S('--swap', ease(seg(p, .7, .77)).toFixed(3));
+    S('--land', ease(seg(p, .76, .84)).toFixed(3));
+    S('--toastL', ease(seg(p, .84, .89)).toFixed(3));
+    S('--off', ease(seg(p, .9, .95)).toFixed(3));
+    if (!mob) { const out = ease(seg(p, .7, .82)); S('--devO', (1 - out * .55).toFixed(3)); S('--devX', (-out * 40).toFixed(1)); S('--devS', (1 - out * .06).toFixed(3)); }
   }
   let ticking = false;
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } };
